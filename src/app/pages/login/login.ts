@@ -90,7 +90,12 @@ export class Login implements OnInit {
       .subscribe({
         next: (response) => {
           this.authService.saveToken(response);
-          this.router.navigate(['/tasks']);
+          this.userService.getUserByEmail(response).subscribe({
+            next: (user) => {
+              this.authService.saveUser(user)
+            }
+          });
+          this.router.navigate(['/tasks']); 
         },
         error: (error) => {
           console.error('Erro ao entrar:', error);

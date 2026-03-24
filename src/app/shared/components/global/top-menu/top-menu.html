@@ -5,11 +5,22 @@
     </a>
   </span>
   <span class="spacer"></span>
-  <a matButton>Preços</a>
-  <a matButton>Contato</a>
-  <span class="spacer"></span>
-  <button [disabled]="estaNaRotaLogin()" matButton routerLink="/login">Entrar</button>
-  <button mat-flat-button [disabled]="estaNaRotaRegister()" routerLink="/register">
-    Cadastra-se
-  </button>
+  @if (!estaLogado) {
+    <a matButton>Preços</a>
+    <a matButton>Contato</a>
+    <span class="spacer"></span>
+    <button [disabled]="estaNaRotaLogin()" matButton routerLink="/login">Entrar</button>
+    <button mat-flat-button [disabled]="estaNaRotaRegister()" routerLink="/register">
+      Cadastra-se
+    </button>
+  }
+  @if (estaLogado) {
+    <div mat-card-avatar [matMenuTriggerFor]="menu" class="avatar-usuario">
+      {{ pegarInicialUsuario() }}
+    </div>
+    <mat-menu #menu="matMenu">
+      <button mat-menu-item>Meus dados</button>
+      <button mat-menu-item (click)="logout()">Sair</button>
+    </mat-menu>
+  }
 </mat-toolbar>

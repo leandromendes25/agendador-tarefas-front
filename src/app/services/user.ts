@@ -2,6 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { JwtHelperService } from '@auth0/angular-jwt';
+import { Auth } from './auth';
 
 export interface UserRegisterPayload {
   nome: string;
@@ -68,7 +69,13 @@ export class User {
   constructor(
     private Http: HttpClient,
     private jwtHelper: JwtHelperService,
-  ) {}
+    private authService: Auth,
+  ) {
+    const usuarioSalvo = this.authService.getUser();
+    if (usuarioSalvo) {
+      this.user.set(usuarioSalvo);
+    }
+  }
 
   register(body: UserRegisterPayload): Observable<UserResponse> {
     return this.Http.post<UserResponse>(`${this.apiUrl}/usuario`, body);
@@ -85,7 +92,6 @@ export class User {
     const headers = new HttpHeaders({ Authorization: `${token}` });
     return this.Http.get<UserResponse>(`${this.apiUrl}/usuario?email=${email}`, { headers }).pipe(
       tap((user) => {
-        console.log(user);
         this.user.set(user); //está jogando o response do email para dentro do signal
       }),
     );

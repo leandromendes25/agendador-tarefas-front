@@ -40,12 +40,15 @@ export class TopMenu implements OnInit, OnDestroy {
     return this.authService.isLoggedIn();
   }
   pegarInicialUsuario(): string {
-    const token = this.authService.getToken() || '';
-    this.userService.getEmailFromToken(token);
-    return 'U';
+    const user = this.userService.getUser();
+    if (user && user.nome) {
+      return user.nome.charAt(0).toUpperCase();
+    }
+    return '?';
   }
   logout(): void {
     this.authService.logout();
+
     this.router.navigate(['/login']);
   }
 }

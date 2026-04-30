@@ -30,5 +30,6 @@ export class Auth {
   }
   logout(): void {
     localStorage.removeItem(this.TOKEN_KEY);
+    localStorage.removeItem(this.USER);
   }
 }

@@ -4,19 +4,43 @@
       <mat-card-title>Cadastro de Usuário</mat-card-title>
     </mat-card-header>
     <mat-card-content>
-      <mat-form-field class="full-width">
-        <mat-label>Nome Completo</mat-label>
-        <input matInput placeholder="Digite o seu nome completo" />
-      </mat-form-field>
-      <mat-form-field class="full-width">
-        <mat-label>Email</mat-label>
-        <input matInput />
-      </mat-form-field>
+      <form [formGroup]="form">
+        <mat-form-field class="full-width">
+          <mat-label>Nome Completo</mat-label>
+          <input matInput formControlName="nome" placeholder="Digite o seu nome completo" />
 
-      <app-password-field></app-password-field>
+          @if (fullNameErrors) {
+            <mat-error>{{ fullNameErrors }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" />
+          @if (emailErrors) {
+            <mat-error>{{ emailErrors }}</mat-error>
+          }
+        </mat-form-field>
+        <app-password-field
+          [placeholder]="'Cadastre sua senha'"
+          [control]="passwordControl"
+        ></app-password-field>
+      </form>
     </mat-card-content>
     <mat-card-actions>
-      <button matButton="elevated">Basic</button>
+      <button
+        type="button"
+        matButton="elevated"
+        [disabled]="form.invalid || isLoading"
+        (click)="submit()"
+      >
+        <span class="cad-button-content">
+          {{ isLoading ? 'Cadastrando...' : 'Cadastrar' }}
+          @if (isLoading) {
+            <mat-spinner [diameter]="20"></mat-spinner>
+          }
+        </span>
+      </button>
     </mat-card-actions>
   </mat-card>
 </div>

@@ -1,10 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Register } from './pages/register/register';
+import { TopMenu } from './shared/components/global/top-menu/top-menu';
+import { Footer } from './shared/components/global/footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, TopMenu, Footer],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

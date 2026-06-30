@@ -1,10 +1,22 @@
 .meus-dados-card {
   max-width: 400px;
   margin: 2rem auto;
-}
-.meus-dados-header {
-  padding: 0 1rem;
-  .meus-dados-titulo {
-    padding: 1rem;
+  .meus-dados-header {
+    padding: 0 1rem;
+    .meus-dados-titulo {
+      padding: 1rem;
+    }
+  }
+  .item-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .item-text {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
   }
 }

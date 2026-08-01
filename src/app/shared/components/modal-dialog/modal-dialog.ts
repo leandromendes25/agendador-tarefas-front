@@ -3,9 +3,7 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angul
 import { MatButtonModule } from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
-  MatDialog,
   MatDialogActions,
-  MatDialogClose,
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle,
@@ -13,12 +11,15 @@ import {
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatIcon } from '@angular/material/icon';
+import { MatTimepickerModule } from '@angular/material/timepicker';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 
 export interface DialogFields {
   name: string;
   label: string;
-  value?: string | number;
-  type?: string;
+  value?: string | number | Date;
+  type?: 'text' | 'number' | 'date' | 'time';
   button?: {
     icon: string;
     callback: (value: string, dialogRef: MatDialogRef<ModalDialog>) => void;
@@ -42,7 +43,10 @@ interface DialogData {
     MatDialogTitle,
     ReactiveFormsModule,
     MatIcon,
+    MatTimepickerModule,
+    MatDatepickerModule,
   ],
+  providers: [provideNativeDateAdapter()],
   templateUrl: './modal-dialog.html',
   styleUrl: './modal-dialog.scss',
 })

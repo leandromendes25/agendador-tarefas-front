@@ -11,6 +11,7 @@ import { User } from '../../services/user';
 import { DialogFields, ModalDialog } from '../../shared/components/modal-dialog/modal-dialog';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Auth } from '../../services/auth';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-user-data',
@@ -35,6 +36,7 @@ export class UserData {
   private userService = inject(User);
   private dialog = inject(MatDialog);
   private authService = inject(Auth);
+  private router = inject(Router);
   user = this.userService.user;
 
   form: FormGroup = this.formBuilder.group({
@@ -174,6 +176,18 @@ export class UserData {
           error: (error) => console.error('Erro ao editar telefone', error),
         });
       }
+    });
+  }
+  deletaUsuario(email: string) {
+    if (!email) return;
+    const token = this.authService.getToken();
+    if (!token) return;
+    this.userService.deleteUserByEmail(email, token).subscribe({
+      next: (result) => {
+        console.log('Usuario deletado com sucesso');
+        this.router.navigate(['/']);
+      },
+      error: (error) => console.error('Erro ao deletar usuario', error),
     });
   }
 }

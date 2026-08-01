@@ -24,7 +24,12 @@ export class Auth {
     if (!user) return null;
     return JSON.parse(user) as UserResponse;
   }
-
+  deleteUser(): void {
+    if (this.getUser()) {
+      localStorage.removeItem(this.USER);
+      localStorage.removeItem(this.TOKEN_KEY);
+    }
+  }
   isLoggedIn(): boolean {
     return !!this.getToken();
   }

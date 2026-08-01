@@ -98,7 +98,14 @@ export class User {
       }),
     );
   }
-
+  deleteUserByEmail(email: string, token: string): Observable<any> {
+    const headers = new HttpHeaders({ Authorization: `${token}` });
+    return this.Http.delete(`${this.apiUrl}/usuario/${email}`, { headers }).pipe(
+      tap(() => {
+        this.authService.deleteUser();
+      }),
+    );
+  }
   getUser(): UserResponse | null {
     return this.user();
   }

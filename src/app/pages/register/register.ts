@@ -18,10 +18,10 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { Auth } from '../../services/auth';
-interface RegisterForm{
- nome: FormControl<string>,
- email: FormControl<string>,
- senha: FormControl<string> 
+interface RegisterForm {
+  nome: FormControl<string>;
+  email: FormControl<string>;
+  senha: FormControl<string>;
 }
 @Component({
   selector: 'app-register',
@@ -51,7 +51,7 @@ export class Register implements OnInit {
     private authService: Auth,
   ) {
     this.form = this.formBuilder.nonNullable.group({
-      nome:  ['', [Validators.required, Validators.minLength(3)]],
+      nome: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.email]],
       senha: ['', [Validators.required, Validators.minLength(6)]],
     });

@@ -1,9 +1,15 @@
 .tasks-component {
-  min-height: 100vh;
   display: flex;
+  flex-direction: column;
+  width: 100%;
   align-items: center;
   justify-content: center;
   padding: 1rem;
+
+  &.empty {
+    min-height: 100vh;
+    padding: 1%;
+  }
 
   .task-card {
     max-width: 480px;
@@ -24,6 +30,12 @@
     button {
       padding: 12px 24px;
       font-weight: 600;
+    }
+    .task-action-button {
+      margin-right: 1%;
+    }
+    .tasks-expansion-panel {
+      margin-right: 0 15%;
     }
   }
 }

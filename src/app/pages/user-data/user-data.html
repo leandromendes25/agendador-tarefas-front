@@ -57,5 +57,12 @@
       }
     </mat-list>
     <button matButton="filled" (click)="cadastrarTelefone()">Adicionar telefone</button>
+    <h3>Excluir conta</h3>
+    <div class="exclude-action">
+      <button (click)="deletaUsuario(user()?.email!)">
+        <mat-icon>delete</mat-icon>
+        <span>Deletar conta</span>
+      </button>
+    </div>
   </mat-card-content>
 </mat-card>
